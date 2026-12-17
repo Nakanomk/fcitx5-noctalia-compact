@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <g fill="#000000">
+    <rect x="0" y="0" width="48" height="48" rx="14" opacity=".025"/>
+    <rect x="1" y="1" width="46" height="46" rx="13" opacity=".04"/>
+    <rect x="2" y="2" width="44" height="44" rx="12" opacity=".06"/>
+    <rect x="3" y="3" width="42" height="42" rx="11" opacity=".1"/>
+  </g>
+  <rect x="4" y="3" width="40" height="40" rx="10"
+        fill="{{colors.surface_container_high.default.hex}}" fill-opacity=".97"/>
+  <rect x="4.5" y="3.5" width="39" height="39" rx="9.5" fill="none"
+        stroke="{{colors.on_surface.default.hex}}" stroke-opacity=".21"/>
+</svg>

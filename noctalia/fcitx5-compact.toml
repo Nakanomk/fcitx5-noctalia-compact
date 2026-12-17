@@ -1,0 +1,30 @@
+[theme.templates.user.fcitx5-panel]
+input_path = "$XDG_CONFIG_HOME/noctalia/templates/fcitx5-compact/panel.svg"
+output_path = "$XDG_CACHE_HOME/noctalia/fcitx5-compact/panel.svg"
+
+[theme.templates.user.fcitx5-selection]
+input_path = "$XDG_CONFIG_HOME/noctalia/templates/fcitx5-compact/selection.svg"
+output_path = "$XDG_CACHE_HOME/noctalia/fcitx5-compact/selection.svg"
+
+[theme.templates.user.fcitx5-prev]
+input_path = "$XDG_CONFIG_HOME/noctalia/templates/fcitx5-compact/prev.svg"
+output_path = "$XDG_CACHE_HOME/noctalia/fcitx5-compact/prev.svg"
+
+[theme.templates.user.fcitx5-next]
+input_path = "$XDG_CONFIG_HOME/noctalia/templates/fcitx5-compact/next.svg"
+output_path = "$XDG_CACHE_HOME/noctalia/fcitx5-compact/next.svg"
+
+# Every color used by the artwork is also in theme.conf. Publish it last.
+[theme.templates.user.fcitx5-compact]
+index = 10
+input_path = "$XDG_CONFIG_HOME/noctalia/templates/fcitx5-compact/theme.conf"
+output_path = "$XDG_CACHE_HOME/noctalia/fcitx5-compact/theme.conf"
+hook_async = false
+post_hook = '''
+sh "${XDG_CONFIG_HOME:-$HOME/.config}/noctalia/templates/fcitx5-compact/render.sh" \
+    "${XDG_CACHE_HOME:-$HOME/.cache}/noctalia/fcitx5-compact" \
+    "${XDG_DATA_HOME:-$HOME/.local/share}/fcitx5/themes/noctalia-compact" || exit 1
+if command -v busctl >/dev/null && busctl --user status org.fcitx.Fcitx5 >/dev/null 2>&1; then
+    busctl --user --auto-start=no --quiet call org.fcitx.Fcitx5 /controller org.fcitx.Fcitx.Controller1 ReloadAddonConfig s classicui
+fi
+'''

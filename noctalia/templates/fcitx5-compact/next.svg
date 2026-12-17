@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="20" viewBox="0 0 16 20">
+  <path d="M6 6 10 10 6 14" fill="none" stroke="{{colors.on_surface.default.hex}}" stroke-opacity=".78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
